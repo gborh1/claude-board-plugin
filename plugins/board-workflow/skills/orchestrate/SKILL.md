@@ -86,14 +86,15 @@ Fable, and every subagent the builder forgets to name Fable too. The `model` val
 literal `model:` argument on the Agent tool — aliases only (`sonnet | opus | fable`). `opus` always
 resolves to the newest Opus; never pin a version (no `ANTHROPIC_DEFAULT_OPUS_MODEL`). Reviewers and
 the planner run at high effort; keep max for a one-way-door decision. Fable runs only
-when the owner asks for it by name (changed 2026-09-22).
+for a big plan (an architecture redesign, a major refactor, or a migration that moves a whole
+subsystem) or when the owner asks for it by name (owner ruling 2026-12-21).
 
 | Agent | Count | `model:` | Job |
 |---|---|---|---|
 | **Board agent** | 1 | `"sonnet"` | Owns **all** board mutations — status flips, comments, new issues, checklist ticks. Nothing else touches the board. Keeps board bookkeeping out of your context and board state consistent. Retrieval-and-mutation work; Sonnet. |
 | **Reviewers** | 2–3 | `"opus"` | Persistent for the whole run. Reused across PRs so they accumulate cross-PR knowledge. This is what catches "PR A's rebase deletes PR B's exports." |
-| **Planner** | 0–1, on demand | `"opus"` | Only for genuinely ambiguous issues — writes the dispatch brief or the approach. One spawn, not a stream. Skip entirely for well-specified issues. |
-| **Build agents** | 1 per issue, per wave | `"opus"` | Phase 2. Each one runs `/pickup`, which does its own tiering underneath (Opus for the plan and done-check, Sonnet for recon). |
+| **Planner** | 0–1, on demand | `"opus"`; `"fable"` for a big plan | Only for genuinely ambiguous issues — writes the dispatch brief or the approach. One spawn, not a stream. Skip entirely for well-specified issues. |
+| **Build agents** | 1 per issue, per wave | `"opus"` | Phase 2. Each one runs `/pickup`, which does its own tiering underneath (Opus for the plan and done-check, Fable for a big plan, Sonnet for recon). |
 
 Do not spawn reviewers per PR and tear them down. A reviewer that forgets is worth far less than
 one that remembers.
