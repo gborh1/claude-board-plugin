@@ -50,11 +50,16 @@ data deletion, permissions, money.
 > visibly degrade, put that role back to max.
 
 **Every spawn names its model; none inherits.** The `opus` alias resolves to the newest
-Opus; never pin a version. Use `"fable"` only when the user asks for it by name.
+Opus; never pin a version. Use `"fable"` only for a **big plan**, or when the user asks
+for it by name.
+
+**Big plan** (owner ruling 2026-12-21) = an architecture redesign, a major refactor, or a
+migration that moves a whole subsystem. An ordinary schema migration or a feature that
+spans several PRs is not one. When unsure, use Opus.
 
 | spawn | `model:` |
 |---|---|
-| Phase-3 plan | `"opus"` |
+| Phase-3 plan | `"opus"`; `"fable"` for a big plan |
 | done-check, every round; mid-flight escalation; Planning-mode analysis | `"opus"` |
 | rules-compliance reviewer (`/code-review`) — pass it on if the skill asks | `"opus"` |
 | recon / codebase search / browser and user-flow walks | `"sonnet"` |
@@ -180,7 +185,7 @@ single-agent code review and ONE done-check round with no loop. If the diff grow
 surface during execution, upgrade to the full path and say so in the ship summary.
 Never the reverse.
 
-Otherwise spawn the **Plan agent** (`model: "opus"`, high effort) with the issue, the
+Otherwise spawn the **Plan agent** (`model: "opus"`, or `"fable"` for a big plan; high effort) with the issue, the
 drift audit and the cascade map. Tell it the audit's measurements are GIVEN: it verifies
 only what it newly builds on. It returns the plan (approach, files, test plan) plus the
 **blast-radius enumeration**, any **product fork**, and any **FLAG** condition.
