@@ -13,7 +13,7 @@ Issues are born connected — never in a vacuum. This skill executes the Birth P
 
 ## Step 1: Understand the ask (WHAT/WHY, never HOW)
 
-Distill the request into: what is broken or missing, and why it matters. If the request is too vague to write outcome-based acceptance criteria, ask the user before proceeding. Do NOT include implementation approach, file paths, or code — that happens at pickup time in plan mode.
+Distill the request into: what is broken or missing, and why it matters. If the request is vague, take the most likely reading, write the acceptance criteria for it, and say which reading you took; ask only when two readings are different products. Do NOT include implementation approach, file paths, or code — that happens at pickup time in plan mode.
 
 **Classify KIND at birth** — `/pickup`'s Brief reads this instead of guessing:
 
@@ -95,7 +95,7 @@ If an epic owns it (Step 2), link via GraphQL `addSubIssue` (node IDs via `repos
 
 Then **place the issue in the order** — never leave it unplaced:
 - **Issue joining an initiative epic:** insert its line into the epic body's pickup-order checklist at its correct position (sequenced after what, parallel with what). If the Depends-on graph doesn't determine the position, ask the user — position IS the priority decision.
-- **Standalone issue (no initiative epic):** slot it into a **standing container** (⚡ Express Lane = do now / Odds & Ends = scheduled / Back Burner = low) via `addSubIssue` — the container choice IS the priority decision; ask the user if unclear. An unslotted issue isn't lost (it falls to the implicit tail of the walk, after the last container) but slotting is the norm; leaving it unslotted should be deliberate and stated in the report.
+- **Standalone issue (no initiative epic):** slot it into a **standing container** (⚡ Express Lane = do now / Odds & Ends = scheduled / Back Burner = low) via `addSubIssue` — the container choice IS the priority decision; if unclear, pick the most likely one and say which. An unslotted issue isn't lost (it falls to the implicit tail of the walk, after the last container) but slotting is the norm; leaving it unslotted should be deliberate and stated in the report.
 - **If this creation spawned a new epic:** it must get an **Epic Rank** (numeric board field, lower = picked first, compared **among its siblings** — top-level epics rank against the other initiatives/containers; a sub-epic ranks against its siblings inside the umbrella) before this skill reports done — propose a sparse number between its neighbors (e.g. 25 between ranks 20 and 30), the user confirms. An unranked epic is invisible to `/pickup` at any level.
 
 ## Step 6: Reverse cascade

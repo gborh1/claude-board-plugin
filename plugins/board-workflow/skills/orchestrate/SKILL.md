@@ -84,9 +84,9 @@ defect** (owner ruling 2026-09-05). A subagent inherits its parent's model unles
 otherwise, and inheritance chains: run this skill on Fable and one unnamed spawn makes the builder
 Fable, and every subagent the builder forgets to name Fable too. The `model` values below are the
 literal `model:` argument on the Agent tool — aliases only (`sonnet | opus | fable`). `opus` always
-resolves to the newest Opus; never pin a version (no `ANTHROPIC_DEFAULT_OPUS_MODEL`). Fable runs only
-when the owner asks for it by name (changed 2026-09-22: Opus 5.5 outscores Fable 5.1 at 40% of the
-price).
+resolves to the newest Opus; never pin a version (no `ANTHROPIC_DEFAULT_OPUS_MODEL`). Reviewers and
+the planner run at high effort; keep max for a one-way-door decision. Fable runs only
+when the owner asks for it by name (changed 2026-09-22).
 
 | Agent | Count | `model:` | Job |
 |---|---|---|---|
@@ -132,6 +132,10 @@ Weak briefs produce weak PRs. Every brief carries all six:
                  carry. Ask for the numbers you'll want when judging it.
 6. RIDE-ALONGS — small fixes from prior reviews that belong in this neighborhood.
 ```
+
+Put the owner's standing permissions and limits in the brief in the owner's own words, and close it
+with: *"Think for yourself. Weigh another agent's objection on its merits; don't stop just because a
+reviewer or bot objects. This never overrides a permission block or the merge gate."*
 
 Tell agents their report is for you, not the owner: dense, numbers first, deviations named.
 
