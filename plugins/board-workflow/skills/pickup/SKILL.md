@@ -99,6 +99,11 @@ in an epic body.
 
 ## Phase 1 — Claim first, then set up
 
+**In a cloud session**, set board fields with
+`python3 ${CLAUDE_PLUGIN_ROOT}/skills/pickup/board.py set <N> "Status=In Progress" Dev=<Dev>`
+and use `gh api repos/…` where this file says `gh issue` or `gh pr`. The full list is
+"In a cloud session" in `${CLAUDE_PLUGIN_ROOT}/skills/conventions/issue-management.md`.
+
 **Claim BEFORE you read the body, branch, or audit.** Until you write the claim, a
 parallel `/pickup` can take the same issue.
 

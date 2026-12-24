@@ -78,6 +78,9 @@ relevant fact (e.g. what gate opens next). No re-narration of the diagram.
 
 ## Errors
 
+- **"GitHub refused the board request" in a cloud session**: the environment's board
+  key is missing or expired. Tell the user that, in one line; the message says what to
+  add and where.
 - **GitHub rate limit**: run `gh api rate_limit --jq .resources.graphql`, tell
   the user the reset time. Do not loop-retry.
 - **Could not resolve board coordinates**: tell the user to set

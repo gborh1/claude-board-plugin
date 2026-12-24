@@ -42,9 +42,14 @@ thread loads it.
   in skill and agent markdown; it does **not** expand inside Bash commands or
   Python, so scripts must derive their own paths.
 - **`resolve-next.py` reads the board over the Projects v2 REST API** (version
-  header `2026-03-10`), not GraphQL. That costs zero GraphQL points and is the
-  only path that has any chance of working through a cloud session's GitHub
-  proxy, which 403s Projects v2 GraphQL regardless of the token supplied.
+  header `2026-03-10`), not GraphQL. That costs zero GraphQL points.
+- **In a cloud session it reads through GitHub's MCP server instead** (`board.py`),
+  because the session's GitHub proxy refuses every Projects v2 call, REST and
+  GraphQL, whatever token is supplied. `board.py` also adds issues and sets fields.
+  Each cloud environment needs one network secret: host `api.githubcopilot.com`,
+  header `Authorization`, prefix `Bearer`, value a classic token with the `repo`
+  and `project` scopes. No session ever sees it.
+- **Tests**: `python3 -m unittest test_board test_resolve_next` in `skills/pickup`.
 - **One operation still needs GraphQL**: adding an option to an existing
   single-select field (`updateProjectV2Field`). There is no REST endpoint. It
   comes up when you add a dev, a module, or a priority level — never during a

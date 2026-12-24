@@ -27,6 +27,11 @@ Distill the request into: what is broken or missing, and why it matters. If the 
 
 KIND usually follows from Work Type (Bug → Bug fix; Refactor/Chore/Test → Invisible; Feature → New or Change). Write an explicit `Kind:` line (Step 3) whenever the mapping is ambiguous or the issue is **Planning** — Planning has no Work Type of its own and MUST carry the line.
 
+**In a cloud session** the `gh issue`, `gh project` and GraphQL commands below are
+refused. Follow the same steps with the commands under "In a cloud session" in
+`${CLAUDE_PLUGIN_ROOT}/skills/conventions/issue-management.md`: `board.py add` boards the
+issue and sets all five fields in one go.
+
 ## Step 2: Survey the board (the whole-project view)
 
 Pull the open board ONCE and hold it for all later steps:
