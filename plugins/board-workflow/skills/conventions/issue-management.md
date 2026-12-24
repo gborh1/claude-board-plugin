@@ -23,6 +23,30 @@ still far cheaper than one `item-list`. When reading raw issue data, prefer REST
 (`gh api repos/…/issues`) — it draws on a separate 5,000/hr pool that board work
 never touches.
 
+### In a cloud session
+
+A cloud session's GitHub proxy refuses GraphQL, `gh project`, `gh issue` and `gh pr`.
+The resolver switches route by itself. For the rest, use these in place of whatever
+command a skill names:
+
+| To | Cloud command |
+|---|---|
+| Check the board is reachable | `python3 ${CLAUDE_PLUGIN_ROOT}/skills/pickup/board.py check` |
+| Add an issue to the board and set fields | `… board.py add <N> Status=Backlog Priority=P1 Module=AI` |
+| Change fields (claim, status, dev, rank) | `… board.py set <N> "Status=In Progress" Dev=<Dev>` |
+| Read an issue / its comments | `gh api repos/<O>/<R>/issues/<N>` / `…/issues/<N>/comments?per_page=100` |
+| Survey open issues | `gh api "repos/<O>/<R>/issues?state=open&per_page=100&page=<P>"`, page until empty; rows with `pull_request` are PRs |
+| Create an issue | `gh api repos/<O>/<R>/issues -f title="…" -F body=@<draft>` |
+| Comment | `gh api repos/<O>/<R>/issues/<N>/comments -F body=@<draft>` |
+| Link a child to its parent | `gh api repos/<O>/<R>/issues/<PARENT>/sub_issues -F sub_issue_id=<child's .id, not its number>` |
+
+- `board.py` matches names, not ids, rejects a typo before writing, and reads every
+  change back. If it exits without an error, the change is on the board.
+- It uses GitHub's MCP server, with a token the environment holds and no session can
+  see. An HTTP 401 means that key is missing or expired: tell the owner in one line,
+  carry on with work that doesn't need the board, and never ask for a token in chat.
+- Adding an option to a single-select field still needs a laptop.
+
 Check the budget with `gh api rate_limit --jq .resources.graphql` (free). Board reads no longer
 touch that pool at all — the resolver uses REST (`core`). GraphQL is left only as a fallback, and
 for the one operation REST has no endpoint for: adding an option to an existing single-select

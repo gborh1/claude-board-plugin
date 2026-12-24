@@ -51,6 +51,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import board as cloud_board  # noqa: E402  (sibling file)
+
 
 def _read(path):
     try:
@@ -276,7 +279,8 @@ def _cached(kind, fetch):
     except Exception as e:
         payload, age = _cache_read(kind)
         if payload is not None:
-            print(f"⚠ {kind}: LIVE PULL FAILED ({type(e).__name__}) — serving "
+            print(f"⚠ {kind}: LIVE PULL FAILED ({type(e).__name__}: "
+                  f"{str(e).splitlines()[0] if str(e) else ''}) — serving "
                   f"last-good cache ({age/60:.0f} min old) so you aren't blocked. "
                   f"It may be stale; reconcile once the API recovers.",
                   file=sys.stderr)
@@ -285,6 +289,8 @@ def _cached(kind, fetch):
         if isinstance(e, subprocess.CalledProcessError):
             detail = (e.stderr or e.stdout or "").strip().splitlines()
             detail = ("\n  " + detail[0]) if detail else ""
+        elif isinstance(e, cloud_board.BoardError):
+            sys.exit(f"ERROR: {kind}: {e}")
         sys.exit(f"ERROR: {kind}: live pull failed and no cache exists yet.{detail}\n"
                  f"  If rate-limited: check `gh api rate_limit --jq .resources.core`\n"
                  f"  and re-run after reset.")
@@ -451,10 +457,29 @@ def _pull_items(root):
         after = page["pageInfo"]["endCursor"]
 
 
+def _pull_items_cloud():
+    """The same rows over GitHub's MCP server, for a cloud session, whose GitHub
+    proxy refuses both paths above. See board.py."""
+    client = cloud_board.Client(OWNER, PROJECT)
+    ids = [f["id"] for f in client.fields()
+           if str(f.get("data_type", "")).lower() in _VALUE_TYPES]
+    if not ids:
+        raise cloud_board.BoardError(f"no readable fields on project #{PROJECT}")
+    out = []
+    for n in client.items(ids, query="-status:Done"):
+        c = n.get("content") or {}
+        out.append(dict(n, content=dict(c, repository_url=c.get("repository"))))
+    return out
+
+
 def load_board():
     def fetch():
         items = None
+        if cloud_board.in_cloud():
+            items = _rows_from_rest(_pull_items_cloud())
         for root in ("user", "organization"):     # board may be org-owned
+            if items is not None:
+                break
             try:
                 items = _rows_from_rest(_pull_items_rest(root))
                 break
